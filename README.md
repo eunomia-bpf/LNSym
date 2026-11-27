@@ -3,6 +3,12 @@
 
 LNSym is a symbolic simulator for Armv8 machine-code programs.
 
+The plain branch projection executes all four BTI landing hints as the
+architectural NOP behavior for a CPU with FEAT_BTI absent. The predicate
+retains the encoding's low-bit distinction from adjacent hints. The same
+state and wrapping PC are checked by `Tests.HintTest`. This execution scope
+is the feature-absent plain branch projection. See [Arm's HINT decode](https://support.arm.com/documentation/111108/2026-09/Base-Instructions/HINT--Hint-instruction-?lang=en).
+
 Please see the [LICENSE](./LICENSE) file for LNSym's licensing and
 [CONTRIBUTING.md](./CONTRIBUTING.md) for external contribution
 guidelines.

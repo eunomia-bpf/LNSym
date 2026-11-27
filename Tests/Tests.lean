@@ -36,3 +36,4 @@ import Tests.ExclusiveMemoryTest
 import Tests.PairMemoryTest
 import Tests.CheckedMemoryTest
 import Tests.ThreadPointerTest
+import Tests.HintTest
