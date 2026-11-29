@@ -113,7 +113,7 @@ theorem mem_subset_one_addr_neq (h1 : a ≠ b1)
   mem_subset a a (b1 + 1#64) b2 := by
   revert h
   simp_all [mem_subset]
-  bv_check "lrat_files/SeparateProofs.lean-mem_subset_one_addr_neq-116-2.lrat"
+  bv_omega
 
 theorem mem_subset_same_address_different_sizes
   (h : mem_subset addr (addr + n1) addr (addr + n2)) :
@@ -266,8 +266,9 @@ theorem mem_separate_commutative :
 
 theorem mem_separate_starting_addresses_neq :
   mem_separate a1 a2 b1 b2 → a1 ≠ b1 := by
-  simp [mem_separate, mem_overlap]
-  bv_check "lrat_files/SeparateProofs.lean-mem_separate_starting_addresses_neq-270-2.lrat"
+  intro separate same
+  subst b1
+  simp [mem_separate,mem_overlap] at separate
 
 theorem mem_separate_neq :
   a ≠ b ↔ mem_separate a a b b := by

@@ -7,6 +7,7 @@ import Lake
 open Lake DSL
 
 package «lnsym» where
+  weakLeanArgs := #["-j1"]
   -- (v4.30) v4.30 promotes the `unusedSimpArgs` linter from firing only inside
   -- `#guard_msgs` (its v4.22 scope) to firing across ALL library code: ~264 sites in
   -- 16 files, almost all in `simp only [...]` lists inside proofs the port keeps
